@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brew Haven - Coffee Shop Online</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="loading">
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <h2>Brew Haven</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" data-scroll>Home</a></li>
+                <li><a href="#menu" data-scroll>Menu</a></li>
+                <li><a href="#about" data-scroll>About</a></li>
+                <li><a href="#contact" data-scroll>Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero reveal">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <h1>Discover Your Perfect Brew</h1>
+                <p>Indulge in our premium coffee selection, crafted with passion and perfection.</p>
+                <a href="#menu" class="cta-button primary-btn" data-scroll>Explore Menu</a>
+            </div>
+            <div class="hero-image">
+<img src="MATCHA.jpg" alt="Hero Coffee" class="hero-img floating-image">
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu full-width-bg reveal">
+        <div class="section-inner">
+            <h2 class="section-title">Our Menu</h2>
+            <div class="menu-grid">
+                <div class="menu-item reveal-item" data-delay="0">
+                    <div class="item-image" style="background-image: url('Espresso.jpg')"></div>
+                    <h3>Espresso</h3>
+                    <p>Rich and bold single shot of coffee.</p>
+                    <span class="price">$3.50</span>
+                </div>
+                <div class="menu-item reveal-item latte" data-delay="0.1">
+                    <div class="item-image latte-image" style="background-image: url('latte.jpg')"></div>
+                    <h3>Latte</h3>
+                    <p>Smooth espresso with steamed milk and foam.</p>
+                    <span class="price">$5.00</span>
+                </div>
+                <div class="menu-item reveal-item Cappuccino" data-delay="0.2">
+                    <div class="item-image Cappuccino-image" style="background-image: url('Cappuccino.jpg')"></div>
+                    <h3>Cappuccino</h3>
+                    <p>Equal parts espresso, milk, and foam.</p>
+                    <span class="price">$4.50</span>
+                </div>
+                <div class="menu-item reveal-item" data-delay="0.3">
+                    <div class="item-image" style="background-image: url('Croissant.jpg')"></div>
+                    <h3>Croissant</h3>
+                    <p>Flaky buttery pastry perfect with coffee.</p>
+                    <span class="price">$2.75</span>
+                </div>
+                <div class="menu-item reveal-item" data-delay="0.4">
+                    <div class="item-image" style="background-image: url('Americano.jpg')"></div>
+                    <h3>Americano</h3>
+                    <p>Espresso diluted with hot water.</p>
+                    <span class="price">$3.00</span>
+                </div>
+                <div class="menu-item reveal-item" data-delay="0.5">
+                    <div class="item-image" style="background-image: url('Blueberry Muffin.jpg')"></div>
+                    <h3>Blueberry Muffin</h3>
+                    <p>Fresh baked muffin with real blueberries.</p>
+                    <span class="price">$3.25</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about reveal">
+        <div class="section-inner">
+            <div class="about-content">
+                <h2 class="section-title">About Brew Haven</h2>
+                <p>Established in 2015, Brew Haven is more than a coffee shop—it's a community hub where coffee lovers gather. We source the finest beans from sustainable farms and roast them fresh daily.</p>
+            </div>
+            <div class="about-image">
+                <img src="roasted.jpg" alt="Roasted Beans" class="about-img floating-image">
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact full-width-bg reveal">
+        <div class="section-inner">
+            <h2 class="section-title">Get in Touch</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit" class="primary-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer full-width-bg">
+        <div class="section-inner">
+            <div class="footer-content">
+                <p>&copy; 2024 Brew Haven. All rights reserved.</p>
+                <div class="contact-info">
+                    <p><strong>Email:</strong> <a href="mailto:jbook4708@gmail.com">jbook4708@gmail.com</a></p>
+                    <p><strong>Phone:</strong> <a href="tel:+6393427659875">+63 9342 765 9875</a></p>
+                    <p><strong>Address:</strong> Lower Tubod, Toledo City</p>
+                </div>
+                <div class="social-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const scrollLinks = document.querySelectorAll('[data-scroll]');
+            const form = document.querySelector('.contact-form');
+            const revealElements = document.querySelectorAll('.reveal, .reveal-item');
+            const body = document.body;
+
+            window.addEventListener('load', () => body.classList.remove('loading'));
+
+            hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+            scrollLinks.forEach(link => link.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+                navLinks.classList.remove('active');
+            }));
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = entry.target.dataset.delay || 0;
+                        setTimeout(() => entry.target.classList.add('revealed'), delay * 1000);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+            
+            revealElements.forEach(el => observer.observe(el));
+
+            window.addEventListener('scroll', () => {
+                document.querySelector('.header').classList.toggle('scrolled', window.scrollY > 100);
+            });
+
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                alert('Message sent! ☕');
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
